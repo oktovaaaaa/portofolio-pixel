@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Halaman tidak ditemukan · Oktova</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/assets/mascot/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Silkscreen&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("px-theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="rainbow-strip"></div>
+  <div class="nf">
+    <div>
+      <div class="nf-code"><span>4</span><span>0</span><span>4</span></div>
+      <img class="nf-mascot pixelated" src="/assets/mascot/sherlock.png" alt="Okto sedang mencari halaman" />
+      <h1 id="nfTitle">Okto tidak menemukan halaman ini.</h1>
+      <p id="nfDesc">Sudah dicari pakai kaca pembesar, tapi halaman yang kamu tuju tidak ada, sudah dipindah, atau melayang terbawa antigravity.</p>
+
+      <div class="terminal px-card">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/oktova — okto-code</span></div>
+        <div class="term-body">
+          <div><span class="prompt">$ </span><span>okto open <span id="nfPath"></span></span></div>
+          <div class="out">error: 404 — route not found</div>
+          <div><span class="prompt">$ </span><span>okto go --home</span> <span class="cursor">▌</span></div>
+        </div>
+      </div>
+
+      <a href="/" class="px-btn primary" id="nfBtn">&lt; Kembali ke Beranda</a>
+    </div>
+  </div>
+  <script>
+    document.getElementById("nfPath").textContent = location.pathname;
+    if ((localStorage.getItem("px-lang") || "id") === "en") {
+      document.documentElement.lang = "en";
+      document.getElementById("nfTitle").textContent = "Okto couldn't find this page.";
+      document.getElementById("nfDesc").textContent =
+        "Searched with a magnifying glass, but the page you're looking for doesn't exist, has moved, or floated away with antigravity.";
+      document.getElementById("nfBtn").textContent = "< Back to Home";
+    }
+  </script>
+</body>
+</html>
