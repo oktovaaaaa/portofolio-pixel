@@ -147,19 +147,6 @@ const EXPERIENCES = [
     },
     img: IMG + "experience/AplikasiEdukasiBermuatanLokal.jpg",
   },
-  {
-    role: {
-      id: "Mahasiswa Diploma 3 Teknologi Informasi",
-      en: "Diploma 3 Information Technology Student",
-    },
-    org: "Institut Teknologi Del",
-    period: { id: "2024 – Sekarang", en: "2024 – Present" },
-    desc: {
-      id: "Fokus mata kuliah Sistem Basis Data, Skalabilitas & Data Analitik, Probabilitas & Statistika, Aljabar Linier, dan Kecerdasan Buatan. Tugas Akhir: Hybrid ConvNeXt–ViT Face Anti-Spoofing (135 kombinasi grid search).",
-      en: "Core coursework in Database Systems, Scalability & Data Analytics, Probability & Statistics, Linear Algebra, and AI. Final Project: Hybrid ConvNeXt–ViT Face Anti-Spoofing (135 grid-search combinations).",
-    },
-    img: IMG + "educat/IT DEL.jpg",
-  },
 ];
 
 const P = IMG + "projects/";
