@@ -303,6 +303,25 @@ const PROJECTS = [
     view: "https://www.docenti.web.id/",
   },
   {
+    // Kartu multi-situs: gambar bergantian = Portofolio 1..4, satu tombol per situs
+    title: { id: "Portofolio Saya", en: "My Portfolios" },
+    sub: { id: "4 versi website portofolio", en: "4 portfolio website versions" },
+    cat: "web",
+    tags: ["Next.js", "HTML/CSS/JS", "Pixel Art", "Bilingual"],
+    desc: {
+      id: "Empat versi website portofolio pribadi dengan konsep berbeda: Portofolio 1 (Next.js interaktif & animatif), Portofolio 2 (ringkas multi-halaman), Portofolio 3 (pixel art dengan maskot Okto), dan Portofolio 4 (editorial modern).",
+      en: "Four versions of my personal portfolio, each with its own concept: Portfolio 1 (interactive, animated Next.js), Portfolio 2 (compact multi-page), Portfolio 3 (pixel art with the Okto mascot), and Portfolio 4 (modern editorial).",
+    },
+    images: [1, 2, 3, 4].map((n) => P + `portfolios/portofolio-${n}.webp`),
+    sites: [
+      "https://www.oktovaaaaa.id",
+      "https://www.oktova-samosir.my.id",
+      "https://www.oktova-samosir.web.id",
+      "https://www.oktova-samosir.biz.id",
+    ],
+    currentSite: 2, // situs ini = Portofolio 3
+  },
+  {
     title: "Aksara Batak",
     sub: "2nd Place National Cultural Platform",
     cat: "web",

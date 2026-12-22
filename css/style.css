@@ -540,6 +540,16 @@ section { padding: 88px 0 24px; }
 .project-links { display: flex; gap: 10px; margin-top: 6px; }
 .project-links .px-btn { padding: 6px 10px; font-size: 10px; box-shadow: 3px 3px 0 var(--line); }
 
+/* Kartu multi-situs (Portofolio 1–4) */
+.multi-site .project-img img { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s steps(4), transform 0.3s steps(3); }
+.multi-site .project-img img.on { opacity: 1; }
+.project-links.site-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.site-links .site-btn { position: relative; justify-content: center; padding: 7px 4px; font-size: 9px; white-space: nowrap; }
+.site-btn em {
+  position: absolute; top: -9px; right: -6px; font-style: normal; font-size: 8px; line-height: 1;
+  padding: 2px 4px; background: var(--r1); color: #1a1a1a; border: 2px solid var(--line);
+}
+
 /* ================= CERTIFICATES ================= */
 .certs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .cert { cursor: zoom-in; display: flex; flex-direction: column; }

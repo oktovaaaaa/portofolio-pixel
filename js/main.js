@@ -185,6 +185,30 @@
   const ICON_EXT = '<svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M8 2h6v6h-2V5.4L7 10.4 5.6 9l5-5H8zM2 4h4v2H4v6h6v-2h2v4H2z"/></svg>';
   const ICON_CODE = '<svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M5 4h2v2H5v1H4v2h1v1h2v2H5v-1H4V9H3V7h1V5h1zm6 0v1h1v2h1v2h-1v2h-1v1H9v-2h2V9h1V7h-1V6H9V4z"/></svg>';
 
+  /* Kartu multi-situs: gambar Portofolio 1..4 bergantian tiap 3 detik, tombol ke-i ikut menyala;
+     arahkan kursor ke tombol untuk langsung melihat gambarnya (pergantian dijeda). */
+  let multiTimer = 0;
+  function setupMultiSite() {
+    clearInterval(multiTimer);
+    const card = $("#projectGrid .multi-site");
+    if (!card) return;
+    const imgs = $$(".project-img img", card), btns = $$(".site-btn", card), badge = $("[data-slide]", card);
+    let cur = 0, hold = false;
+    const show = (i) => {
+      cur = i;
+      card.dataset.slide = i;
+      imgs.forEach((im, k) => im.classList.toggle("on", k === i));
+      btns.forEach((b, k) => b.classList.toggle("primary", k === i));
+      badge.textContent = `${lang === "id" ? "PORTOFOLIO" : "PORTFOLIO"} ${i + 1}`;
+    };
+    btns.forEach((b) => {
+      b.addEventListener("mouseenter", () => { hold = true; show(+b.dataset.i); });
+      b.addEventListener("focus", () => { hold = true; show(+b.dataset.i); });
+    });
+    $(".site-links", card).addEventListener("mouseleave", () => (hold = false));
+    multiTimer = setInterval(() => { if (!hold && !document.hidden) show((cur + 1) % imgs.length); }, 3000);
+  }
+
   function renderProjects() {
     renderFilters($("#projFilters"), PROJ_CATS, projCat, (k) => { projCat = k; projPage = 0; renderProjects(); });
     const list = PROJECTS.filter((p) => projCat === "all" || p.cat === projCat);
@@ -194,30 +218,39 @@
       .slice(projPage * PER_PAGE, (projPage + 1) * PER_PAGE)
       .map((p) => {
         const idx = PROJECTS.indexOf(p);
-        return `<article class="project px-card">
-          <div class="project-img" data-p="${idx}">
-            <img loading="lazy" src="${esc(p.images[0])}" alt="${esc(p.title)}" />
-            ${p.images.length > 1 ? `<span class="count">${p.images.length} IMG</span>` : ""}
-          </div>
+        const title = t(p.title);
+        // Kartu multi-situs: semua gambar ditumpuk & bergantian, satu tombol per situs
+        const media = p.sites
+          ? p.images.map((src, i) => `<img loading="lazy" src="${esc(src)}" alt="${esc(title)} ${i + 1}" class="${i === 0 ? "on" : ""}" />`).join("") +
+            `<span class="count" data-slide>${lang === "id" ? "PORTOFOLIO" : "PORTFOLIO"} 1</span>`
+          : `<img loading="lazy" src="${esc(p.images[0])}" alt="${esc(title)}" />` +
+            (p.images.length > 1 ? `<span class="count">${p.images.length} IMG</span>` : "");
+        const links = p.sites
+          ? p.sites.map((url, i) =>
+              `<a class="px-btn site-btn${i === 0 ? " primary" : ""}${i === p.currentSite ? " here" : ""}" data-i="${i}" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(url.replace("https://www.", ""))}">${ICON_EXT}${lang === "id" ? "Portofolio" : "Portfolio"} ${i + 1}${i === p.currentSite ? `<em>${lang === "id" ? "di sini" : "here"}</em>` : ""}</a>`
+            ).join("")
+          : `${p.view ? `<a class="px-btn primary" href="${esc(p.view)}" target="_blank" rel="noopener">${ICON_EXT}${lang === "id" ? "Lihat" : "View"}</a>` : ""}
+              ${p.code ? `<a class="px-btn" href="${esc(p.code)}" target="_blank" rel="noopener">${ICON_CODE}Code</a>` : ""}`;
+        return `<article class="project px-card${p.sites ? " multi-site" : ""}">
+          <div class="project-img" data-p="${idx}">${media}</div>
           <div class="project-body">
             <div class="project-cat">[${esc(t(catLabel[p.cat]))}]</div>
-            <h3 class="project-title">${esc(p.title)}</h3>
-            <div class="project-sub">${esc(p.sub)}</div>
+            <h3 class="project-title">${esc(title)}</h3>
+            <div class="project-sub">${esc(t(p.sub))}</div>
             <p class="project-desc">${esc(t(p.desc))}</p>
             <div class="chips">${p.tags.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>
-            <div class="project-links">
-              ${p.view ? `<a class="px-btn primary" href="${esc(p.view)}" target="_blank" rel="noopener">${ICON_EXT}${lang === "id" ? "Lihat" : "View"}</a>` : ""}
-              ${p.code ? `<a class="px-btn" href="${esc(p.code)}" target="_blank" rel="noopener">${ICON_CODE}Code</a>` : ""}
-            </div>
+            <div class="project-links${p.sites ? " site-links" : ""}">${links}</div>
           </div></article>`;
       })
       .join("");
     $$(".project-img").forEach((el) =>
       el.addEventListener("click", () => {
         const p = PROJECTS[+el.dataset.p];
-        openLightbox(p.images.map((src) => ({ src, cap: p.title })), 0);
+        const start = p.sites ? +(el.closest(".multi-site").dataset.slide || 0) : 0;
+        openLightbox(p.images.map((src, i) => ({ src, cap: p.sites ? `${lang === "id" ? "Portofolio" : "Portfolio"} ${i + 1}` : t(p.title) })), start);
       })
     );
+    setupMultiSite();
     renderPager($("#projPager"), list.length, projPage, (i) => { projPage = i; renderProjects(); }, "projects");
   }
 
@@ -313,6 +346,8 @@
       code: { id: ["Intip kodenya?", "Source code-nya di sini!", "Mau lihat kodenya?"], en: ["Peek at the code?", "Source code's here!", "Wanna see the code?"] },
       next: { id: ["Masih ada lagi →", "Halaman lain seru juga!", "Lanjut, yuk!"], en: ["There's more →", "Next page is fun too!", "Let's go on!"] },
       idle: { id: ["Okto keliling~", "Lihat-lihat dulu ✦", "Hmm, yang mana ya?"], en: ["Okto's touring~", "Just looking around ✦", "Hmm, which one?"] },
+      site: { id: ["Mampir ke versi ini!", "Coba portofolio lain ✦", "Versi ini beda lho!"], en: ["Visit this version!", "Try another portfolio ✦", "This one's different!"] },
+      here: { id: ["Kamu lagi di sini ✦"], en: ["You're here ✦"] },
     };
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
     const say = (kind) => { msg.textContent = pick(TALK[kind][lang] || TALK[kind].id); guide.classList.add("talk"); };
@@ -363,7 +398,7 @@
         el.classList.add("okto-poke");
         arrow.style.transform = `translate(${Math.round(t.x + t.w / 2 - 7)}px, ${Math.round(t.y - 22)}px)`;
         arrow.classList.add("on");
-        say(el.classList.contains("pg-btn") ? "next" : el.classList.contains("primary") ? "view" : "code");
+        say(el.classList.contains("pg-btn") ? "next" : el.classList.contains("site-btn") ? (el.classList.contains("here") ? "here" : "site") : el.classList.contains("primary") ? "view" : "code");
         timer = setTimeout(tick, 2600 + Math.random() * 1000);
       }, 1150);
     }
