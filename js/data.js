@@ -152,6 +152,17 @@ const EXPERIENCES = [
 const P = IMG + "projects/";
 const PROJECTS = [
   {
+    title: { id: "Harga Pangan", en: "Food Prices" },
+    sub: "Indonesian Food Price Analysis",
+    cat: "data",
+    tags: ["Power BI", "PostgreSQL", "Python"],
+    desc: {
+      id: "Analisis 131 ribu data harga 8 bahan pokok di 34 provinsi (2020–2026) dengan PostgreSQL dan Power BI. Minyak goreng naik 73% sejak 2020, dan hanya daging sapi yang konsisten naik menjelang Lebaran.",
+      en: "An analysis of 131 thousand price records for 8 staple foods across 34 provinces (2020–2026) using PostgreSQL and Power BI. Cooking oil is up 73% since 2020, and only beef consistently rises before Eid.",
+    },
+    images: [P + "HargaPangan/harga_pangan_cover.webp", P + "HargaPangan/harga_pangan_tujuan.webp", P + "HargaPangan/harga_pangan_proses.webp", P + "HargaPangan/harga_pangan_temuan.webp"],
+  },
+  {
     title: "Gator",
     sub: "Grade Calculator Application",
     cat: "web",
