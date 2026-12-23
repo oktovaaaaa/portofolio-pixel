@@ -152,6 +152,19 @@ const EXPERIENCES = [
 const P = IMG + "projects/";
 const PROJECTS = [
   {
+    title: { id: "Pangsa Pasar Astra", en: "Astra Market Share" },
+    sub: "Indonesian Car Market Share Analysis",
+    cat: "data",
+    tags: ["Power BI", "PostgreSQL", "Python"],
+    desc: {
+      id: "Analisis penjualan mobil 2021–2026 dari 34 PDF bulanan Astra dengan Python, PostgreSQL, dan Power BI. Pada Januari–November 2026 penjualan Astra naik 11,6%, tetapi pangsanya turun ke 48,6% karena pasar tumbuh 19,2%.",
+      en: "An analysis of 2021–2026 car sales from 34 monthly Astra PDFs using Python, PostgreSQL, and Power BI. In January–November 2026 Astra's sales rose 11.6%, but its market share fell to 48.6% because the market grew 19.2%.",
+    },
+    images: [P + "PangsaAstra/pangsa_astra_cover.webp", P + "PangsaAstra/pangsa_astra_tujuan.webp", P + "PangsaAstra/pangsa_astra_proses.webp", P + "PangsaAstra/pangsa_astra_dashboard.webp", P + "PangsaAstra/pangsa_astra_temuan.webp"],
+    view: "https://www.project-data-okto.web.id/astra",
+    code: "https://github.com/oktovaaaaa/Glides",
+  },
+  {
     title: { id: "Harga Pangan", en: "Food Prices" },
     sub: "Indonesian Food Price Analysis",
     cat: "data",
@@ -161,6 +174,8 @@ const PROJECTS = [
       en: "An analysis of 131 thousand price records for 8 staple foods across 34 provinces (2020–2026) using PostgreSQL and Power BI. Cooking oil is up 73% since 2020, and only beef consistently rises before Eid.",
     },
     images: [P + "HargaPangan/harga_pangan_cover.webp", P + "HargaPangan/harga_pangan_tujuan.webp", P + "HargaPangan/harga_pangan_proses.webp", P + "HargaPangan/harga_pangan_temuan.webp"],
+    view: "https://www.project-data-okto.web.id/pangan",
+    code: "https://github.com/oktovaaaaa/Glides",
   },
   {
     title: "Gator",
@@ -198,6 +213,7 @@ const PROJECTS = [
     },
     images: [P + "glides_cover.webp"],
     view: "https://www.project-data-okto.web.id/",
+    code: "https://github.com/oktovaaaaa/Glides",
   },
   {
     title: "Videnti",
