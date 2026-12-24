@@ -633,6 +633,11 @@ footer { margin-top: 80px; border-top: 3px solid var(--line); }
 }
 .foot-inner img { width: 36px; display: inline-block; vertical-align: middle; margin-right: 8px; }
 
+/* Total pengunjung (isi dan CSS dasar dari visitor.js) */
+.foot-visitors { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+.foot-visitors .visitor-total { color: var(--ink); font-weight: 700; }
+.foot-visitors .visitor-country img { margin: 0; width: 16px; border-radius: 0; }
+
 /* ================= LIGHTBOX ================= */
 .lightbox {
   position: fixed; inset: 0; z-index: 900; display: none;
