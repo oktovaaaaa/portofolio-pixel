@@ -127,6 +127,8 @@
     $("#fCampus").textContent = t(PROFILE.campus);
     $("#fProj").textContent = PROJECTS.length + "+";
     $("#fCert").textContent = CERTIFICATES.length + "+";
+    $("#projCount").textContent = PROJECTS.length;
+    $("#certCount").textContent = CERTIFICATES.length;
     $("#year").textContent = new Date().getFullYear();
   }
 

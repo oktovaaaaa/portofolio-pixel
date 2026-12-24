@@ -219,6 +219,10 @@ section { padding: 88px 0 24px; }
   letter-spacing: 1px;
 }
 .sec-title { font-family: var(--font-px); font-size: clamp(26px, 4vw, 38px); line-height: 1.15; font-weight: 400; }
+.sec-count {
+  display: inline-block; padding: 4px 10px; font-size: 18px; line-height: 1; vertical-align: middle;
+  background: var(--r1); color: #1f1e1d; border: 2px solid var(--line);
+}
 
 .px-card {
   background: var(--card);
