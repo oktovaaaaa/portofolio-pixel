@@ -349,6 +349,19 @@ const PROJECTS = [
     currentSite: 2, // situs ini = Portofolio 3
   },
   {
+    title: "RacikHarga",
+    sub: "Food Cost Calculator & Price Alerts",
+    cat: "web",
+    tags: ["Next.js", "PostgreSQL", "Gemini AI"],
+    desc: {
+      id: "Web untuk warung dan UMKM kuliner yang menghitung modal per porsi dari harga pangan di provinsi pengguna dan memberi peringatan saat untung menipis. Resep dibaca AI dari foto, suara, atau ketikan, lalu dihitung dengan data harga WFP di 34 provinsi sejak 2020.",
+      en: "A web app for food stalls and small culinary businesses that calculates the cost per serving from food prices in the user's province and warns when profit gets thin. AI reads recipes from photos, voice, or text, then costs are calculated with WFP price data for 34 provinces since 2020.",
+    },
+    images: [P + "RacikHarga/racikharga_cover.webp", P + "RacikHarga/racikharga_resep.webp", P + "RacikHarga/racikharga_modal.webp", P + "RacikHarga/racikharga_peta.webp"],
+    view: "https://racikharga.vercel.app",
+    code: "https://github.com/oktovaaaaa/RacikHarga",
+  },
+  {
     title: "Aksara Batak",
     sub: "2nd Place National Cultural Platform",
     cat: "web",
