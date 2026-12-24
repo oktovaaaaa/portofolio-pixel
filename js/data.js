@@ -203,16 +203,16 @@ const PROJECTS = [
     view: "https://aranter.web.id",
   },
   {
-    title: "Glides",
+    title: { id: "Prediksi Saham", en: "Stock Prediction" },
     sub: "IDX Bluechip Stock Prediction",
     cat: "data",
     tags: ["Machine Learning", "Time-Series", "Ensemble"],
     desc: {
-      id: "Dashboard prediksi harga saham bluechip IDX yang membandingkan 7 model sekaligus (LSTM, GRU, CNN-LSTM, ARIMA, Prophet, Exponential Smoothing, Linear Regression) menjadi Ensemble dengan evaluasi MAPE.",
-      en: "An IDX bluechip stock forecasting dashboard benchmarking 7 models side by side (LSTM, GRU, CNN-LSTM, ARIMA, Prophet, Exponential Smoothing, Linear Regression) blended into an Ensemble with MAPE evaluation.",
+      id: "Prediksi harga 10 saham bluechip IDX sampai 30 hari bursa dengan 7 model (LSTM, GRU, CNN-LSTM, ARIMA, Prophet, Exponential Smoothing, Linear Regression) dan Ensemble. Untuk 30 hari, Exponential Smoothing paling akurat di 8 dari 10 saham.",
+      en: "Price prediction for 10 IDX bluechip stocks up to 30 trading days ahead using 7 models (LSTM, GRU, CNN-LSTM, ARIMA, Prophet, Exponential Smoothing, Linear Regression) and an Ensemble. At 30 days, Exponential Smoothing is the most accurate on 8 of 10 stocks.",
     },
-    images: [P + "glides_cover.webp"],
-    view: "https://www.project-data-okto.web.id/",
+    images: [P + "PrediksiSaham/prediksi_saham_cover.webp", P + "PrediksiSaham/prediksi_saham_tujuan.webp", P + "PrediksiSaham/prediksi_saham_proses.webp", P + "PrediksiSaham/prediksi_saham_dashboard.webp", P + "PrediksiSaham/prediksi_saham_temuan.webp"],
+    view: "https://www.project-data-okto.web.id/saham",
     code: "https://github.com/oktovaaaaa/Glides",
   },
   {
