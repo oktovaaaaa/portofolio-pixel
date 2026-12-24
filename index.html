@@ -48,6 +48,7 @@
         <li><a href="#experience" data-i18n="nav.exp">Pengalaman</a></li>
         <li><a href="#projects" data-i18n="nav.projects">Proyek</a></li>
         <li><a href="#certificates" data-i18n="nav.certs">Sertifikat</a></li>
+        <li><a href="#statistics" data-i18n="nav.stats">Statistik</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Kontak</a></li>
       </ul>
       <div class="nav-tools">
@@ -218,12 +219,24 @@
       <nav class="pager" id="certPager" aria-label="Halaman sertifikat"></nav>
     </section>
 
+    <!-- ===== STATISTICS (isi #visitorStats dari visitor.js) ===== -->
+    <section id="statistics">
+      <div class="sec-head reveal">
+        <img class="pixelated" src="assets/mascot/sherlock.png" alt="" />
+        <div>
+          <div class="sec-kicker">05 / VISITORS</div>
+          <h2 class="sec-title" data-i18n="stats.title">Statistik Pengunjung</h2>
+        </div>
+      </div>
+      <div id="visitorStats" data-curve="step"></div>
+    </section>
+
     <!-- ===== CONTACT ===== -->
     <section id="contact">
       <div class="contact px-card reveal">
         <img class="pixelated" src="assets/mascot/headphones.png" alt="" />
         <div>
-          <div class="sec-kicker">05 / CONTACT</div>
+          <div class="sec-kicker">06 / CONTACT</div>
           <h3 data-i18n="contact.title">Ayo bangun sesuatu bersama.</h3>
           <p data-i18n="contact.desc">Terbuka untuk magang, freelance, lomba, maupun kolaborasi proyek data & web.</p>
           <div class="contact-links" id="contactLinks"></div>
@@ -236,10 +249,7 @@
     <div class="rainbow-strip"></div>
     <div class="foot-inner">
       <span><img class="pixelated" src="assets/mascot/sleeping.png" alt="" />© <span id="year"></span> Oktova Yoga Praditia Samosir</span>
-      <div class="foot-visitors">
-        <div id="visitorCount" hidden></div>
-        <div id="visitorCountries" hidden></div>
-      </div>
+      <div class="foot-visitors" id="visitorCount" hidden></div>
     </div>
   </footer>
 

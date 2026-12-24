@@ -617,6 +617,27 @@ section { padding: 88px 0 24px; }
 .pg-btn:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
 .pg-info { font-family: var(--font-px); font-size: 10px; color: var(--muted); margin-left: 8px; }
 
+/* ================= STATISTICS (isi dan CSS dasar dari visitor.js) ================= */
+#visitorStats {
+  --vs-card: var(--card);
+  --vs-border: color-mix(in srgb, var(--line) 18%, transparent);
+  --vs-text: var(--ink);
+  --vs-muted: var(--muted);
+  --vs-views: #3b6fe6;
+  --vs-visitors: #c9623f;
+  --vs-radius: 0;
+  gap: 24px;
+}
+[data-theme="dark"] #visitorStats { --vs-views: #4c7cf0; --vs-visitors: #d97757; }
+#visitorStats .vs-tiles { gap: 24px; }
+#visitorStats .vs-card { border: 3px solid var(--line); box-shadow: var(--shadow); }
+#visitorStats .vs-icon, #visitorStats .vs-range button, #visitorStats .vs-tip { border: 2px solid var(--line); border-radius: 0; }
+#visitorStats .vs-title { font-family: var(--font-px); font-weight: 400; }
+#visitorStats .vs-range button { font-family: var(--font-px); font-size: 11px; font-weight: 400; }
+#visitorStats .vs-range button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+#visitorStats .vs-line { stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
+#visitorStats .vs-key i, #visitorStats .vs-bar i, #visitorStats .vs-flag img { border-radius: 0; }
+
 /* ================= CONTACT ================= */
 .contact { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; padding: 30px; }
 .contact img { width: 200px; }
@@ -634,9 +655,7 @@ footer { margin-top: 80px; border-top: 3px solid var(--line); }
 .foot-inner img { width: 36px; display: inline-block; vertical-align: middle; margin-right: 8px; }
 
 /* Total pengunjung (isi dan CSS dasar dari visitor.js) */
-.foot-visitors { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
 .foot-visitors .visitor-total { color: var(--ink); font-weight: 700; }
-.foot-visitors .visitor-country img { margin: 0; width: 16px; border-radius: 0; }
 
 /* ================= LIGHTBOX ================= */
 .lightbox {
@@ -694,7 +713,7 @@ footer { margin-top: 80px; border-top: 3px solid var(--line); }
   .skills { grid-template-columns: repeat(2, 1fr); }
   .projects, .certs { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   .menu-btn { display: inline-flex; }
   .nav-links {
     display: none; position: absolute; top: 100%; left: 0; right: 0;

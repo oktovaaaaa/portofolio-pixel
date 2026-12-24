@@ -14,6 +14,7 @@
     "nav.exp": { id: "Pengalaman", en: "Experience" },
     "nav.projects": { id: "Proyek", en: "Projects" },
     "nav.certs": { id: "Sertifikat", en: "Certificates" },
+    "nav.stats": { id: "Statistik", en: "Statistics" },
     "nav.contact": { id: "Kontak", en: "Contact" },
     "hero.cta1": { id: "Lihat Proyek", en: "View Projects" },
     "hero.cta2": { id: "Unduh CV", en: "Download CV" },
@@ -27,6 +28,7 @@
     "exp.edu": { id: "// Pendidikan", en: "// Education" },
     "proj.title": { id: "Proyek", en: "Projects" },
     "cert.title": { id: "Sertifikat", en: "Certificates" },
+    "stats.title": { id: "Statistik Pengunjung", en: "Visitor Statistics" },
     "contact.title": { id: "Ayo bangun sesuatu bersama.", en: "Let's build something together." },
     "contact.desc": {
       id: "Terbuka untuk magang, freelance, lomba, maupun kolaborasi proyek data & web.",
@@ -458,7 +460,7 @@
     io = io || new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
     $$(".reveal:not(.in)").forEach((el) => io.observe(el));
   }
-  const secs = ["about", "experience", "projects", "certificates", "contact"].map((id) => document.getElementById(id));
+  const secs = ["about", "experience", "projects", "certificates", "statistics", "contact"].map((id) => document.getElementById(id));
   window.addEventListener("scroll", () => {
     const y = window.scrollY + 140;
     let cur = "";
