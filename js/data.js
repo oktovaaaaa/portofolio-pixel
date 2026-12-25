@@ -178,6 +178,18 @@ const PROJECTS = [
     code: "https://github.com/oktovaaaaa/Glides",
   },
   {
+    title: "Face Anti-Spoofing",
+    sub: "ConvNeXt, ViT, and Hybrid",
+    cat: "data",
+    tags: ["Deep Learning", "PyTorch", "Flutter"],
+    desc: {
+      id: "Tugas akhir untuk membedakan wajah asli dari foto atau layar. Dari 135 model (15 arsitektur) yang dilatih dengan 561 ribu citra CelebA-Spoof, ViT-Base saja menjadi yang terbaik dengan 89 salah dari 56.565 citra uji, dan hybrid ConvNeXt + ViT beda tipis dengan 91 salah.",
+      en: "A final project that tells real faces from photos or screens. Of 135 models (15 architectures) trained on 561 thousand CelebA-Spoof images, ViT-Base alone came first with 89 of 56,565 test images misclassified, and the ConvNeXt + ViT hybrid was right behind with 91.",
+    },
+    images: [P + "FaceAntiSpoofing/face_anti_spoofing_cover.webp", P + "FaceAntiSpoofing/face_anti_spoofing_tujuan.webp", P + "FaceAntiSpoofing/face_anti_spoofing_proses.webp", P + "FaceAntiSpoofing/face_anti_spoofing_aplikasi.webp", P + "FaceAntiSpoofing/face_anti_spoofing_model.webp", P + "FaceAntiSpoofing/face_anti_spoofing_temuan.webp"],
+    code: "https://github.com/oktovaaaaa/TA-TI-Kel-04",
+  },
+  {
     title: "Gator",
     sub: "Grade Calculator Application",
     cat: "web",
